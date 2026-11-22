@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 4 — Ерицян Оганес</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header id="header" class="bg-success text-white py-2">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <img id="logo" class="img-fluid" src="https://upload.wikimedia.org/wikipedia/ru/a/a2/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%9A%D1%83%D0%B1%D0%93%D0%A3.png" alt="КубГУ" width="100" height="100">
+        </div>
+        <div class="col">
+          <h1 id="site-title" class="mb-1">Практическая работа №4</h1>
+          <p id="author" class="mb-0">Выполнил: Ерицян Оганес</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Меню: на смартфоне вертикальное, от 768px горизонтальное -->
+  <nav id="menu" class="bg-dark">
+    <div class="container-fluid px-0 px-md-3">
+      <ul class="nav flex-column flex-md-row justify-content-md-end">
+        <li class="nav-item"><a class="nav-link text-white px-3 py-2" href="#links">Меню</a></li>
+        <li class="nav-item"><a class="nav-link text-white px-3 py-2" href="#table">Таблица</a></li>
+        <li class="nav-item"><a class="nav-link text-white px-3 py-2" href="#form">Форма</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!--
+    Сетка: на смартфоне (xs) все блоки в одну колонку, порядок: таблица → ссылки → форма;
+    от 768px (md): ссылки и таблица в две колонки, ниже форма (порядок как в HTML).
+  -->
+  <main id="content" class="container py-4">
+    <div class="row">
+
+      <section id="links" class="col-12 col-md-6 order-2 order-md-0 mb-4">
+        <h2 class="h4">Маркированный список гиперссылок</h2>
+        <ul class="text-break pl-4">
+          <!-- 1 -->
+          <li><a href="http://kubsu.ru/">Главная страница kubsu.ru (http)</a></li>
+          <!-- 2 -->
+          <li><a href="https://kubsu.ru/">Главная страница kubsu.ru (https)</a></li>
+          <!-- 3 -->
+          <li>
+            <a href="https://kubsu.ru/">
+              <img src="https://kubsu.ru/favicon.ico" alt="Логотип КубГУ" width="32" height="32">
+            </a>
+          </li>
+          <!-- 4 -->
+          <li><a href="/index.html">Сокращенная ссылка на внутреннюю страницу</a></li>
+          <!-- 5 -->
+          <li><a href="/">Сокращенная ссылка на главную страницу</a></li>
+          <!-- 6 -->
+          <li><a href="#footer-anchor">Ссылка на фрагмент текущей страницы</a></li>
+          <!-- 7 -->
+          <li><a href="https://kubsu.ru/index.php?param1=val1&amp;param2=val2&amp;param3=val3">Ссылка с тремя параметрами в URL</a></li>
+          <!-- 8 -->
+          <li><a href="https://kubsu.ru/index.php?id=12345">Ссылка с параметром id в URL</a></li>
+          <!-- 9 -->
+          <li><a href="./page.html">Относительная на страницу в текущем каталоге</a></li>
+          <!-- 10 -->
+          <li><a href="./about/page.html">Относительная на страницу в каталоге about</a></li>
+          <!-- 11 -->
+          <li><a href="../page.html">Относительная на страницу уровнем выше текущего</a></li>
+          <!-- 12 -->
+          <li><a href="../../page.html">Относительная на страницу двумя уровнями выше</a></li>
+          <!-- 13 -->
+          <li>Ссылка на <a href="https://kubsu.ru/">КубГУ</a> прямо внутри предложения.</li>
+          <!-- 14 -->
+          <li><a href="https://judo.ru/?ysclid=mu6zdm6ce2954850798#Новости">Ссылка на фрагмент страницы стороннего сайта</a></li>
+          <!-- 15 -->
+          <li>
+            <p class="mb-2">Ссылки из областей картинки:</p>
+            <img class="img-fluid" src="https://avatars.mds.yandex.net/get-altay/15544497/2a000001983e2f8b032f1e4cf4bdc8aa36eb/orig" alt="Пример карты изображений" usemap="#example-map" width="300" height="150">
+            <map name="example-map">
+              <area shape="rect" coords="10,10,140,140" href="https://kubsu.ru/" alt="Прямоугольная область">
+              <area shape="circle" coords="220,75,50" href="https://ru.wikipedia.org/" alt="Круглая область">
+            </map>
+          </li>
+          <!-- 16 -->
+          <li><a href="">Ссылка с пустым href</a></li>
+          <!-- 17 -->
+          <li><a>Ссылка без href</a></li>
+          <!-- 18 -->
+          <li><a href="https://kubsu.ru/" rel="nofollow">Ссылка, по которой запрещен переход поисковикам</a></li>
+          <!-- 19 -->
+          <li><!--noindex--><a href="https://kubsu.ru/">Запрещенная для индексации поисковиками</a><!--/noindex--></li>
+          <!-- 20 -->
+          <li>
+            <span>Нумерованный список ссылок с подписями title:</span>
+            <ol>
+              <li><a href="https://kubsu.ru/" title="Перейти на главную КубГУ">Ссылка 1 с title</a></li>
+              <li><a href="https://ru.wikipedia.org/" title="Открыть Википедию">Ссылка 2 с title</a></li>
+            </ol>
+          </li>
+          <!-- 21 -->
+          <li><a href="ftp://user:password@ftp.example.com/file.txt">Ссылка на файл на сервере FTP с авторизацией</a></li>
+        </ul>
+      </section>
+
+      <section id="table" class="col-12 col-md-6 order-1 order-md-0 mb-4">
+        <h2 class="h4">Таблица</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered data-table mb-0">
+            <caption class="pt-0 text-dark font-weight-bold">Успеваемость по дисциплинам</caption>
+            <thead>
+              <tr>
+                <th scope="col">Дисциплина</th>
+                <th scope="col">Лекции</th>
+                <th scope="col">Практика</th>
+                <th scope="col">Итог</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Веб-разработка</td>
+                <td>20</td>
+                <td>30</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td>Базы данных</td>
+                <td>18</td>
+                <td>32</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td>Алгоритмы</td>
+                <td>15</td>
+                <td>25</td>
+                <td>40</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="text-center font-weight-bold">Дисциплины по выбору</td>
+              </tr>
+              <tr>
+                <td>Машинное обучение</td>
+                <td>10</td>
+                <td>20</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td>Компьютерная графика</td>
+                <td colspan="2">Только практика: 24</td>
+                <td>24</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="form" class="col-12 order-3 order-md-0">
+        <h2 class="h4">Форма обратной связи</h2>
+        <form action="#" method="POST">
+          <!-- 1 -->
+          <div class="form-group row">
+            <label for="fullname" class="col-12 col-sm-3 col-form-label">ФИО:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Иванов Иван Иванович" required>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="form-group row">
+            <label for="phone" class="col-12 col-sm-3 col-form-label">Телефон:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <input type="tel" class="form-control" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="form-group row">
+            <label for="email" class="col-12 col-sm-3 col-form-label">e-mail:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <input type="email" class="form-control" id="email" name="email" placeholder="example@mail.ru" required>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="form-group row">
+            <label for="birthdate" class="col-12 col-sm-3 col-form-label">Дата рождения:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <input type="date" class="form-control" id="birthdate" name="birthdate" required>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <fieldset class="form-group">
+            <div class="row">
+              <legend class="col-12 col-sm-3 col-form-label pt-0">Пол:</legend>
+              <div class="col-12 col-sm-9 col-lg-6">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="gender" id="gender-male" value="male" checked>
+                  <label class="form-check-label" for="gender-male">Мужской</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="gender" id="gender-female" value="female">
+                  <label class="form-check-label" for="gender-female">Женский</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 6 -->
+          <div class="form-group row">
+            <label for="languages" class="col-12 col-sm-3 col-form-label">Любимый язык программирования:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <select class="form-control" id="languages" name="languages[]" multiple size="11" required>
+                <option value="pascal">Pascal</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="javascript">JavaScript</option>
+                <option value="php">PHP</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="haskell">Haskell</option>
+                <option value="clojure">Clojure</option>
+                <option value="prolog">Prolog</option>
+                <option value="scala">Scala</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 7 -->
+          <div class="form-group row">
+            <label for="bio" class="col-12 col-sm-3 col-form-label">Биография:</label>
+            <div class="col-12 col-sm-9 col-lg-6">
+              <textarea class="form-control" id="bio" name="bio" rows="5" placeholder="Расскажите о себе..."></textarea>
+            </div>
+          </div>
+
+          <!-- 8 -->
+          <div class="form-group row">
+            <div class="col-12 col-sm-9 offset-sm-3 col-lg-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="contract" id="contract" required>
+                <label class="form-check-label" for="contract">С контрактом ознакомлен (а)</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9 -->
+          <div class="form-group row mb-0">
+            <div class="col-12 col-sm-9 offset-sm-3 col-lg-6">
+              <button type="submit" class="btn btn-success">Сохранить</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="footer-anchor" class="bg-light border-top py-3">
+    <div class="container-fluid">
+      <p class="mb-0">Ерицян Оганес, 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<style>
+/* Дополнения к Bootstrap 4. Отступы и сетка — только средствами Bootstrap. */
+
+/* ===== Mobile First: базовые стили (смартфон, портрет) ===== */
+#logo {
+  width: 70px;
+  height: 70px;
+}
+
+#site-title {
+  font-size: 22px;
+}
+
+#menu .nav-link:hover,
+#menu .nav-link:focus {
+  background-color: #28a745;
+}
+
+/* Таблица: зелёная шапка и чередование строк */
+.data-table th {
+  background-color: #2e8b57;
+  color: #fff;
+}
+
+.data-table tbody tr:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #d9ecdf;
+}
+
+/* ===== Планшеты и десктопы (от 768px) ===== */
+@media screen and (min-width: 768px) {
+  #logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  #site-title {
+    font-size: 32px;
+  }
+}
+
+<style>
+</body>
+</html>
+
