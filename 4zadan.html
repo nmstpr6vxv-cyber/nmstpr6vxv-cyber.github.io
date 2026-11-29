@@ -36,13 +36,14 @@
   </nav>
 
   <!--
-    Сетка: на смартфоне (xs) все блоки в одну колонку, порядок: таблица → ссылки → форма;
-    от 768px (md): ссылки и таблица в две колонки, ниже форма (порядок как в HTML).
+    Сетка: все блоки в одну колонку на всю ширину.
+    На смартфоне порядок: таблица → ссылки → форма;
+    от 768px (md): ссылки → таблица → форма (порядок как в HTML).
   -->
   <main id="content" class="container py-4">
     <div class="row">
 
-      <section id="links" class="col-12 col-md-6 order-2 order-md-0 mb-4">
+      <section id="links" class="col-12 order-2 order-md-0 mb-4">
         <h2 class="h4">Маркированный список гиперссылок</h2>
         <ul class="text-break pl-4">
           <!-- 1 -->
@@ -107,7 +108,7 @@
         </ul>
       </section>
 
-      <section id="table" class="col-12 col-md-6 order-1 order-md-0 mb-4">
+      <section id="table" class="col-12 order-1 order-md-0 mb-4">
         <h2 class="h4">Таблица</h2>
         <div class="table-responsive">
           <table class="table table-bordered data-table mb-0">
@@ -269,6 +270,7 @@
   <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
 <style>
 /* Дополнения к Bootstrap 4. Отступы и сетка — только средствами Bootstrap. */
 
@@ -313,7 +315,6 @@
   }
 }
 
-<style>
+</style>
 </body>
 </html>
-
