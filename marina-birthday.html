@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подарок для Марины 🎂</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    font-size: clamp(28px, 8vw, 45px);
+    text-shadow: 2px 3px 10px #ff1493;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 1s;
+}
+
+h1.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+button {
+    padding: 16px 28px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    background: #ff1493;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #ff69b4;
+    margin: 10px;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.93);
+}
+
+#giftSection {
+    display: none;
+    margin-top: 20px;
+    animation: appear 1s;
+}
+
+#giftSection h2 {
+    color: white;
+    text-shadow: 2px 2px 8px #ff1493;
+}
+
+.giftButton {
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    font-size: 25px;
+}
+
+#viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.92);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px;
+}
+
+#viewer img,
+#viewer video {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 15px;
+    object-fit: contain;
+}
+
+#viewer video {
+    width: 100%;
+}
+
+#closeButton {
+    background: #ff1493;
+    margin-top: 20px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    z-index: 50;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(1000deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="message">🎊 С днюхой Марина брат 🎂🎉</h1>
+
+<button id="startButton" onclick="celebrate()">
+    🎉 НАЖМИ СЮДА 🎉
+</button>
+
+<div id="giftSection">
+    <h2>🎁 Выбери свой подарок 🎁</h2>
+
+    <button class="giftButton" onclick="openGift(1)">1</button>
+    <button class="giftButton" onclick="openGift(2)">2</button>
+    <button class="giftButton" onclick="openGift(3)">3</button>
+</div>
+
+<div id="viewer">
+    <div id="giftContent"></div>
+    <button id="closeButton" onclick="closeGift()">✖ Закрыть</button>
+</div>
+
+<script>
+function celebrate() {
+    document.getElementById("message").classList.add("show");
+
+    document.getElementById("startButton").style.display = "none";
+
+    document.getElementById("giftSection").style.display = "block";
+
+    const colors = [
+        "#ff0000", "#ffff00", "#00ff00",
+        "#00ffff", "#ff00ff", "#ffffff",
+        "#ffd700", "#ff69b4"
+    ];
+
+    for (let i = 0; i < 200; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+        confetti.textContent =
+            Math.random() > 0.5 ? "✨" : "🎊";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.fontSize =
+            (12 + Math.random() * 18) + "px";
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+
+function openGift(number) {
+    const viewer = document.getElementById("viewer");
+    const content = document.getElementById("giftContent");
+
+    content.innerHTML = "";
+
+    if (number === 1) {
+        const img = document.createElement("img");
+        img.src = "IMG_8729.jpeg";
+        img.alt = "Подарок номер 1";
+        content.appendChild(img);
+    }
+
+    if (number === 2) {
+        const img = document.createElement("img");
+        img.src = "IMG_5728.jpeg";
+        img.alt = "Подарок номер 2";
+        content.appendChild(img);
+    }
+
+    if (number === 3) {
+        const video = document.createElement("video");
+        video.src = "7915057340229001965.mp4";
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        content.appendChild(video);
+    }
+
+    viewer.style.display = "flex";
+}
+
+function closeGift() {
+    const viewer = document.getElementById("viewer");
+    const content = document.getElementById("giftContent");
+
+    const video = content.querySelector("video");
+
+    if (video) {
+        video.pause();
+    }
+
+    content.innerHTML = "";
+    viewer.style.display = "none";
+}
+</script>
+
+</body>
+</html>
