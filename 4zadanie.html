@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 6 — Ерицян Оганес</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Калькулятор стоимости заказа</h1>
+    <p>Выполнил: Ерицян Оганес</p>
+
+    <form id="order-form" novalidate>
+      <p>
+        <label for="quantity">Количество:</label>
+        <input type="text" id="quantity" name="quantity" value="1"
+          inputmode="numeric" autocomplete="off" aria-describedby="error">
+      </p>
+
+      <fieldset>
+        <legend>Тип товара</legend>
+        <label>
+          <input type="radio" name="product" value="notebook" checked>
+          Блокнот — 150 руб.
+        </label>
+        <label>
+          <input type="radio" name="product" value="organizer">
+          Рюкзачный органайзер — 450 руб.
+        </label>
+        <label>
+          <input type="radio" name="product" value="lamp">
+          Настольная лампа — 900 руб.
+        </label>
+      </fieldset>
+
+      <p id="option-block" hidden>
+        <label for="option">Размер органайзера:</label>
+        <select id="option" name="option">
+          <option value="0">Маленький — без доплаты</option>
+          <option value="100">Средний — +100 руб.</option>
+          <option value="200">Большой — +200 руб.</option>
+        </select>
+      </p>
+
+      <p id="property-block" hidden>
+        <label>
+          <input type="checkbox" id="property" name="property" value="250">
+          Регулировка яркости — +250 руб.
+        </label>
+      </p>
+    </form>
+
+    <p id="error" class="error" role="alert"></p>
+    <p id="result" class="result" aria-live="polite"></p>
+  </main>
+<style>
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+input[type="text"],
+select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+}
+
+fieldset label {
+  display: block;
+  padding: 4px 0;
+}
+
+.error {
+  color: #b00020;
+}
+
+.result {
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+<script>
+/*jslint browser */
+
+const quantityPattern = /^[1-9]\d{0,5}$/;
+
+const products = {
+    lamp: {hasOption: false, hasProperty: true, price: 900},
+    notebook: {hasOption: false, hasProperty: false, price: 150},
+    organizer: {hasOption: true, hasProperty: false, price: 450}
+};
+
+function initCalculator() {
+    const form = document.getElementById("order-form");
+    const quantity = document.getElementById("quantity");
+    const option = document.getElementById("option");
+    const property = document.getElementById("property");
+    const optionBlock = document.getElementById("option-block");
+    const propertyBlock = document.getElementById("property-block");
+    const error = document.getElementById("error");
+    const result = document.getElementById("result");
+
+    function update() {
+        const checked = form.querySelector("input[name=product]:checked");
+        const product = products[checked.value];
+        let price = product.price;
+
+        optionBlock.hidden = !product.hasOption;
+        propertyBlock.hidden = !product.hasProperty;
+
+        if (!quantityPattern.test(quantity.value)) {
+            error.textContent = (
+                "Ошибка: введите целое число от 1 до 999999 " +
+                "(только цифры, без нуля в начале)."
+            );
+            result.textContent = "";
+            quantity.setAttribute("aria-invalid", "true");
+            return;
+        }
+
+        if (product.hasOption) {
+            price += parseInt(option.value, 10);
+        }
+        if (product.hasProperty && property.checked) {
+            price += parseInt(property.value, 10);
+        }
+
+        error.textContent = "";
+        quantity.removeAttribute("aria-invalid");
+        result.textContent = (
+            "Стоимость заказа: " +
+            (price * parseInt(quantity.value, 10)) +
+            " руб."
+        );
+    }
+
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+    });
+    update();
+}
+
+document.addEventListener("DOMContentLoaded", initCalculator);
+
+</script>
+
+
+</body>
+</html>
