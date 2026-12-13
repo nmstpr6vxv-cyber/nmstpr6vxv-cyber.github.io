@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #f7f7f7;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.slide {
+  padding: 0 6px;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.arrow {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.arrow:hover,
+.arrow:focus {
+  background: #c0392b;
+}
+
+.pager-dots ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pager-dots button {
+  width: 14px;
+  height: 14px;
+  margin: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #bbb;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.pager-dots .slick-active button {
+  background: #c0392b;
+}
